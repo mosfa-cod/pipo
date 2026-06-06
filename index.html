@@ -1,0 +1,2052 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBO_GEN_STUDIO - رسوم متحركة ثلاثية الأبعاد تعليمية سحرية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Google Fonts Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        display: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#07070B',
+                        darkCard: '#10101A',
+                        neonBlue: '#00F0FF',
+                        neonPurple: '#AB22FF',
+                        accentBlue: '#0057FF',
+                        neonGold: '#FFD700',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow-pulse': 'glowPulse 3s ease-in-out infinite alternate',
+                        'slide-rtl': 'slideRtl 0.4s ease-out',
+                        'scan-line': 'scanLine 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glowPulse: {
+                            '0%': { 'box-shadow': '0 0 15px rgba(0,240,255,0.15)' },
+                            '100%': { 'box-shadow': '0 0 40px rgba(171,34,255,0.5), 0 0 80px rgba(0,240,255,0.1)' },
+                        },
+                        slideRtl: {
+                            '0%': { opacity: '0', transform: 'translateX(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        scanLine: {
+                            '0%': { top: '0%' },
+                            '100%': { top: '100%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { font-family: 'Tajawal', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Cairo', sans-serif; }
+
+        /* ══════════════════════════════════
+           ثيم ١: نيون أزرق (الافتراضي)
+        ══════════════════════════════════ */
+        :root {
+            --c1: #00F0FF;
+            --c2: #AB22FF;
+            --c3: #0057FF;
+            --bg: #07070B;
+            --card: #10101A;
+            --c1-rgb: 0,240,255;
+            --c2-rgb: 171,34,255;
+        }
+        /* ثيم ٢: ذهبي ملكي */
+        [data-theme="gold"] {
+            --c1: #FFD700;
+            --c2: #FF8C00;
+            --c3: #B8860B;
+            --bg: #08070A;
+            --card: #131009;
+            --c1-rgb: 255,215,0;
+            --c2-rgb: 255,140,0;
+        }
+        /* ثيم ٣: أخضر زمردي */
+        [data-theme="emerald"] {
+            --c1: #00FFA3;
+            --c2: #00C853;
+            --c3: #007A39;
+            --bg: #060B08;
+            --card: #0A120D;
+            --c1-rgb: 0,255,163;
+            --c2-rgb: 0,200,83;
+        }
+        /* ثيم ٤: وردي ساحر */
+        [data-theme="rose"] {
+            --c1: #FF2D78;
+            --c2: #FF6EC7;
+            --c3: #C2185B;
+            --bg: #0B0608;
+            --card: #150A10;
+            --c1-rgb: 255,45,120;
+            --c2-rgb: 255,110,199;
+        }
+        /* ثيم ٥: برتقالي ناري */
+        [data-theme="fire"] {
+            --c1: #FF6A00;
+            --c2: #FF3D00;
+            --c3: #FF9100;
+            --bg: #0A0704;
+            --card: #140D06;
+            --c1-rgb: 255,106,0;
+            --c2-rgb: 255,61,0;
+        }
+        /* ثيم ٦: أبيض راقي */
+        [data-theme="silver"] {
+            --c1: #E8E8FF;
+            --c2: #A0A0D0;
+            --c3: #6060A0;
+            --bg: #06060A;
+            --card: #0E0E18;
+            --c1-rgb: 232,232,255;
+            --c2-rgb: 160,160,208;
+        }
+
+        /* تطبيق المتغيرات على العناصر */
+        body { background-color: var(--bg); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: rgba(var(--c1-rgb),0.2); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--c1); }
+
+        .glass {
+            background: rgba(16, 16, 26, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 12px rgba(var(--c1-rgb),0.6), 0 0 24px rgba(var(--c1-rgb),0.2);
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(var(--c1-rgb),0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(var(--c1-rgb),0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+        }
+
+        .shimmer {
+            background: linear-gradient(
+                110deg,
+                transparent 30%,
+                rgba(var(--c1-rgb),0.06) 50%,
+                transparent 70%
+            );
+            background-size: 300% 100%;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        .scan-overlay {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(var(--c1-rgb),0.4), transparent);
+            animation: scanLine 4s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Flip card for portfolio */
+        .flip-card { perspective: 1000px; }
+        .flip-card-inner {
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-back { transform: rotateY(180deg); }
+
+        /* Gradient borders */
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(#07070B, #07070B) padding-box,
+                        linear-gradient(135deg, #00F0FF, #AB22FF) border-box;
+            border: 1px solid transparent;
+        }
+
+        /* RTL input placeholder */
+        input::placeholder, textarea::placeholder {
+            font-family: 'Tajawal', sans-serif;
+            color: rgba(148,163,184,0.5);
+        }
+
+        /* Number counter animation */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 50%;
+            right: calc(50% + 32px);
+            left: 32px;
+            height: 2px;
+            background: linear-gradient(to left, #00F0FF, #AB22FF);
+            transform: translateY(-50%);
+        }
+
+        /* ══════ Dynamic Theme Classes ══════ */
+        .t-c1        { color: var(--c1) !important; }
+        .t-c2        { color: var(--c2) !important; }
+        .t-bg-c1     { background-color: var(--c1) !important; }
+        .t-bg-c2     { background-color: var(--c2) !important; }
+        .t-border-c1 { border-color: var(--c1) !important; }
+        .t-border-c2 { border-color: var(--c2) !important; }
+        .t-grad      { background: linear-gradient(135deg, var(--c1), var(--c2)) !important; }
+        .t-grad-text {
+            background: linear-gradient(to left, var(--c1), var(--c2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .t-shadow-c1 { box-shadow: 0 0 25px rgba(var(--c1-rgb),0.4) !important; }
+        .t-glow { text-shadow: 0 0 12px rgba(var(--c1-rgb),0.6), 0 0 24px rgba(var(--c1-rgb),0.2); }
+        .t-ring:focus { border-color: var(--c1) !important; box-shadow: 0 0 0 2px rgba(var(--c1-rgb),0.2); }
+        .t-bg-c1-10  { background: rgba(var(--c1-rgb),0.1) !important; }
+        .t-bg-c2-10  { background: rgba(var(--c2-rgb),0.1) !important; }
+        .t-border-c1-30 { border-color: rgba(var(--c1-rgb),0.3) !important; }
+        .t-border-c2-30 { border-color: rgba(var(--c2-rgb),0.3) !important; }
+
+        /* Theme switcher button */
+        .theme-dot {
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .theme-dot:hover { transform: scale(1.25); }
+        .theme-dot.active {
+            border-color: white;
+            transform: scale(1.2);
+            box-shadow: 0 0 8px rgba(255,255,255,0.5);
+        }
+        .theme-panel {
+            display: flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 99px;
+            padding: 5px 10px;
+        }
+
+        /* Animate theme transition */
+        *, *::before, *::after {
+            transition: background-color 0.4s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+        /* Don't transition transforms (breaks animations) */
+        img, .animate-float, .animate-bounce, .animate-ping, .animate-spin {
+            transition: none !important;
+        }
+
+        /* Dark selects */
+        select {
+            background-color: rgba(255,255,255,0.05);
+            color: #e2e8f0;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300F0FF' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 12px center;
+            padding-left: 36px;
+        }
+        select option { background: #10101A; color: #e2e8f0; }
+
+        /* Arabic tag badge */
+        .badge-ar {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        /* Active nav indicator */
+        nav a { position: relative; }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to left, #00F0FF, #AB22FF);
+            transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* Typing cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+            color: #00F0FF;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-100 overflow-x-hidden selection:bg-neonBlue selection:text-darkBg">
+
+    <!-- Background atmosphere -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-0 right-1/4 w-[600px] h-[600px] bg-neonBlue/8 rounded-full blur-[140px]"></div>
+        <div class="absolute top-1/2 left-1/4 w-[700px] h-[700px] bg-neonPurple/8 rounded-full blur-[160px]"></div>
+        <div class="absolute bottom-0 right-1/3 w-[500px] h-[500px] bg-accentBlue/8 rounded-full blur-[120px]"></div>
+        <div class="grid-bg absolute inset-0 opacity-100"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════ HEADER ═══════════════════════════════════ -->
+    <header class="sticky top-0 z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                    <span class="bg-neonBlue/10 t-c1 t-bg-c1-10 text-[10px] font-bold px-2 py-0.5 rounded-full border t-border-c1-30 badge-ar">ذكاء اصطناعي</span>
+                    <span class="text-2xl font-display font-black tracking-wide t-grad-text">
+                        بيبو_ستوديو
+                    </span>
+                </div>
+                <span class="text-[10px] text-slate-400 tracking-wide">بقلم مصطفى عبد العال دحروج</span>
+            </div>
+
+            <!-- Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-neonBlue transition-colors">المميزات</a>
+                <a href="#portfolio" class="hover:text-neonBlue transition-colors">الأعمال</a>
+                <a href="#process" class="hover:text-neonBlue transition-colors">كيف يعمل</a>
+                <a href="#vision" class="hover:text-neonBlue transition-colors">رؤيتنا</a>
+                <a href="#ai-generator" class="hover:text-neonGold transition-colors font-bold text-neonGold/80"><i class="fa-solid fa-wand-magic-sparkles ml-1"></i>مولّد AI</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center gap-3">
+                <!-- Theme Switcher -->
+                <div class="theme-panel hidden md:flex" title="اختر الثيم">
+                    <span class="text-[9px] text-slate-500 font-bold ml-1">🎨</span>
+                    <div class="theme-dot active" data-theme="default" style="background:linear-gradient(135deg,#00F0FF,#AB22FF)" onclick="setTheme('default',this)" title="نيون أزرق"></div>
+                    <div class="theme-dot" data-theme="gold"    style="background:linear-gradient(135deg,#FFD700,#FF8C00)" onclick="setTheme('gold',this)"    title="ذهبي ملكي"></div>
+                    <div class="theme-dot" data-theme="emerald" style="background:linear-gradient(135deg,#00FFA3,#00C853)" onclick="setTheme('emerald',this)" title="زمردي"></div>
+                    <div class="theme-dot" data-theme="rose"    style="background:linear-gradient(135deg,#FF2D78,#FF6EC7)" onclick="setTheme('rose',this)"    title="وردي ساحر"></div>
+                    <div class="theme-dot" data-theme="fire"    style="background:linear-gradient(135deg,#FF6A00,#FF3D00)" onclick="setTheme('fire',this)"    title="برتقالي ناري"></div>
+                    <div class="theme-dot" data-theme="silver"  style="background:linear-gradient(135deg,#E8E8FF,#6060A0)" onclick="setTheme('silver',this)"  title="فضي راقي"></div>
+                </div>
+
+                <a href="#prompt-wizard" class="relative inline-flex items-center justify-center p-px overflow-hidden text-xs font-bold rounded-full group t-grad text-white">
+                    <span class="relative px-5 py-2.5 bg-darkBg rounded-full group-hover:bg-opacity-0 transition-all duration-200 flex items-center gap-2" style="background-color:var(--bg);">
+                        <i class="fa-solid fa-wand-magic-sparkles t-c1 group-hover:text-white transition-colors"></i>
+                        أنشئ رسوماتك الآن
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+    <section class="relative min-h-[92vh] flex items-center justify-center pt-10 pb-16 px-6 overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+
+            <!-- Right: Visual Card (RTL = right first) -->
+            <div class="lg:col-span-5 relative flex justify-center items-center order-1 lg:order-2">
+                <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden glass p-3 border border-white/10 shadow-2xl animate-float animate-glow-pulse">
+                    <div class="absolute inset-0 bg-gradient-to-b from-darkBg/90 via-transparent to-transparent z-10 pointer-events-none"></div>
+
+                    <div class="w-full h-full rounded-2xl overflow-hidden relative group">
+                        <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&q=80&w=1000"
+                             alt="روبوت تعليمي ثلاثي الأبعاد"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+
+                        <!-- Scan line effect -->
+                        <div class="scan-overlay z-20"></div>
+
+                        <!-- Top badge -->
+                        <div class="absolute top-4 right-4 z-20 bg-darkBg/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-neonBlue/30 flex items-center gap-2">
+                            <span class="text-[10px] font-bold text-neonBlue neon-text" style="font-family:'Cairo',sans-serif;">نموذج ذكاء اصطناعي v3.2</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        </div>
+
+                        <!-- Character card -->
+                        <div class="absolute bottom-6 right-6 left-6 z-20 glass p-4 rounded-xl border border-white/10 shimmer">
+                            <div class="flex items-center gap-3">
+                                <button class="w-8 h-8 rounded-full bg-neonBlue/20 text-neonBlue flex items-center justify-center hover:bg-neonBlue hover:text-darkBg transition-all mr-auto">
+                                    <i class="fa-solid fa-play text-xs"></i>
+                                </button>
+                                <div class="flex-1 text-right">
+                                    <h4 class="text-xs font-bold text-white" style="font-family:'Cairo',sans-serif;">"بيبو" المرشد الذكي</h4>
+                                    <p class="text-[10px] text-slate-300">يشرح الفيزياء الكمية للصف الرابع</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neonBlue to-neonPurple flex items-center justify-center text-base">🤖</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating badge bottom right -->
+                <div class="absolute -bottom-4 -right-4 glass px-4 py-3 rounded-2xl border border-white/10 flex items-center gap-3 z-20">
+                    <div>
+                        <p class="text-[9px] text-slate-400 text-right">صوت طبيعي بالذكاء الاصطناعي</p>
+                        <p class="text-xs font-bold text-white text-right" style="font-family:'Cairo',sans-serif;">لهجة عربية مثالية</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-neonPurple/20 flex items-center justify-center text-neonPurple text-sm">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left: Content (RTL = left second) -->
+            <div class="lg:col-span-7 flex flex-col justify-center text-right space-y-8 z-10 order-2 lg:order-1">
+                
+                <!-- Live badge -->
+                <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full w-fit mr-auto lg:mr-0 lg:ml-auto">
+                    <span class="text-xs text-slate-300 font-medium">رواية تعليمية من الجيل القادم</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-neonBlue animate-pulse"></span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black leading-tight text-white">
+                    حوّل مناهجك الدراسية إلى
+                    <br>
+                    <span class="t-grad-text">
+                        رسوم متحركة سحرية ✨
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+                    يستخدم <strong class="text-neonBlue">بيبو_ستوديو</strong> أحدث تقنيات الذكاء الاصطناعي لإنشاء شخصيات ثلاثية الأبعاد بأسلوب بيكسار، مع قصص روبوت-طفل رائعة. نجعل العلوم والرياضيات واللغات ممتعة ومشوقة للأطفال.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 pt-2 justify-end">
+                    <a href="#portfolio" class="w-full sm:w-auto text-center bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-3">
+                        مشاهدة المعرض
+                        <i class="fa-solid fa-play text-neonPurple"></i>
+                    </a>
+                    <a href="#prompt-wizard" class="w-full sm:w-auto text-center t-grad hover:t-shadow-c1 text-slate-900 font-black px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-3">
+                        ابدأ الإبداع الآن
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </a>
+                </div>
+
+                <!-- Trust badges -->
+                <div class="pt-6 border-t border-white/5 flex flex-wrap items-center gap-8 text-xs text-slate-400 justify-end">
+                    <div class="flex items-center gap-2 flex-row-reverse">
+                        <i class="fa-solid fa-shield-halved text-neonBlue text-sm"></i>
+                        <span>متوافق مع المناهج</span>
+                    </div>
+                    <div class="flex items-center gap-2 flex-row-reverse">
+                        <i class="fa-solid fa-language text-neonPurple text-sm"></i>
+                        <span>عربي / إنجليزي</span>
+                    </div>
+                    <div class="flex items-center gap-2 flex-row-reverse">
+                        <i class="fa-solid fa-bolt text-cyan-400 text-sm"></i>
+                        <span>إنتاج فوري بدون تكلفة</span>
+                    </div>
+                </div>
+
+                <!-- Stats row -->
+                <div class="flex flex-wrap gap-4 pt-2 justify-end">
+                    <div class="glass px-5 py-3 rounded-xl border border-white/5 text-center">
+                        <div class="text-2xl font-black text-neonBlue neon-text" style="font-family:'Cairo',sans-serif;">١٠×</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">تعزيز الاستيعاب</div>
+                    </div>
+                    <div class="glass px-5 py-3 rounded-xl border border-white/5 text-center">
+                        <div class="text-2xl font-black text-neonPurple" style="font-family:'Cairo',sans-serif;">٣D</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">رسوم متحركة</div>
+                    </div>
+                    <div class="glass px-5 py-3 rounded-xl border border-white/5 text-center">
+                        <div class="text-2xl font-black text-white" style="font-family:'Cairo',sans-serif;">٢٤ ساعة</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">وقت الإنتاج</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════ FEATURES ═══════════════════════════════════ -->
+    <section id="features" class="py-24 px-6 bg-darkBg/60 relative z-10">
+        <div class="max-w-7xl mx-auto">
+
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-neonBlue bg-neonBlue/10 px-4 py-1.5 rounded-full badge-ar">التقنيات الأساسية</span>
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black mt-5 mb-5 text-white leading-tight">
+                    نُحدث ثورة في التعلم بالذكاء الاصطناعي
+                </h2>
+                <p class="text-slate-400 text-base">
+                    نجمع بين سحر الرسوم المتحركة العالمية وعلم التربية التعليمية الحديثة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Feature cards -->
+                <div class="glass p-8 rounded-2xl border border-white/5 hover:border-neonBlue/40 card-hover group shimmer">
+                    <div class="w-12 h-12 rounded-xl bg-neonBlue/10 flex items-center justify-center text-neonBlue text-xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+                        <i class="fa-solid fa-face-smile-beam"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">شخصيات متنوعة وجذابة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        روبوتات ظريفة لا حصر لها، وأبطال أطفال مخصصة، وعناصر تتحدث — مصممة خصيصاً لاستثارة فضول الطفل وحماسه منذ اللحظة الأولى.
+                    </p>
+                    <div class="mt-5 flex gap-1">
+                        <span class="w-2 h-2 rounded-full bg-neonBlue/40"></span>
+                        <span class="w-2 h-2 rounded-full bg-neonBlue/20"></span>
+                        <span class="w-2 h-2 rounded-full bg-neonBlue/10"></span>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl border border-white/5 hover:border-neonPurple/40 card-hover group shimmer">
+                    <div class="w-12 h-12 rounded-xl bg-neonPurple/10 flex items-center justify-center text-neonPurple text-xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">جودة سينمائية استثنائية</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        إضاءة نابضة بالحياة، وبيئات ثلاثية الأبعاد خيالية، ومنحنيات حركة عاطفية سلسة. تجربة بصرية تضاهي إنتاجات هوليود.
+                    </p>
+                    <div class="mt-5 flex gap-1">
+                        <span class="w-2 h-2 rounded-full bg-neonPurple/40"></span>
+                        <span class="w-2 h-2 rounded-full bg-neonPurple/20"></span>
+                        <span class="w-2 h-2 rounded-full bg-neonPurple/10"></span>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl border border-white/5 hover:border-cyan-400/40 card-hover group shimmer">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">دعم كامل للغتين</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        ترجمة سلسة ولهجات ثقافية متوافقة بالعربية والإنجليزية. مثالي للمدارس ثنائية اللغة ومناهج الشرق الأوسط.
+                    </p>
+                    <div class="mt-5 flex gap-1">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400/40"></span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-400/20"></span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-400/10"></span>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl border border-white/5 hover:border-purple-400/40 card-hover group shimmer">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">مرشدون روبوتيون محاورون</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        روبوتات تُعلّم من خلال الحوار والأسئلة الذكية. تُحوّل المفاهيم المعقدة إلى محادثات ممتعة تُبقي الأطفال مشدودين باستمرار.
+                    </p>
+                    <div class="mt-5 flex gap-1">
+                        <span class="w-2 h-2 rounded-full bg-purple-400/40"></span>
+                        <span class="w-2 h-2 rounded-full bg-purple-400/20"></span>
+                        <span class="w-2 h-2 rounded-full bg-purple-400/10"></span>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl border border-white/5 hover:border-indigo-400/40 card-hover group shimmer">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">تكيّف مع أي منهج</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        سواء كنت تُدرّس قواعد اللغة للروضة أو كيمياء الثانوية أو التربية الإسلامية — يُحوّل ذكاؤنا الاصطناعي أي فصل دراسي إلى حلقة سينمائية.
+                    </p>
+                    <div class="mt-5 flex gap-1">
+                        <span class="w-2 h-2 rounded-full bg-indigo-400/40"></span>
+                        <span class="w-2 h-2 rounded-full bg-indigo-400/20"></span>
+                        <span class="w-2 h-2 rounded-full bg-indigo-400/10"></span>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-2xl border border-white/5 hover:border-pink-400/40 card-hover group shimmer">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">إنتاج فائق السرعة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        لا طواقم تصوير ضخمة، لا استوديوهات مكلفة، لا أشهر من المعالجة. أدخل فكرتك واستلم رسومك المتحركة عالية الدقة خلال يوم واحد.
+                    </p>
+                    <div class="mt-5 flex gap-1">
+                        <span class="w-2 h-2 rounded-full bg-pink-400/40"></span>
+                        <span class="w-2 h-2 rounded-full bg-pink-400/20"></span>
+                        <span class="w-2 h-2 rounded-full bg-pink-400/10"></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════ PORTFOLIO ═══════════════════════════════════ -->
+    <section id="portfolio" class="py-24 px-6 relative bg-darkBg z-10"
+        x-data="{ activeFilter: 'all', showModal: false, modalTitle: '', modalDesc: '', modalTag: '', modalColor: 'neonBlue' }">
+        <div class="max-w-7xl mx-auto">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="flex flex-wrap gap-2 text-xs font-medium order-2 md:order-1">
+                    <button @click="activeFilter = 'all'" :class="activeFilter === 'all' ? 'bg-gradient-to-l from-neonBlue to-accentBlue text-slate-950 font-black' : 'bg-white/5 hover:bg-white/10 text-slate-300'" class="px-5 py-2.5 rounded-full transition-all badge-ar">
+                        كل الحلقات
+                    </button>
+                    <button @click="activeFilter = 'science'" :class="activeFilter === 'science' ? 'bg-gradient-to-l from-neonBlue to-accentBlue text-slate-950 font-black' : 'bg-white/5 hover:bg-white/10 text-slate-300'" class="px-5 py-2.5 rounded-full transition-all badge-ar">
+                        علوم وفضاء
+                    </button>
+                    <button @click="activeFilter = 'language'" :class="activeFilter === 'language' ? 'bg-gradient-to-l from-neonBlue to-accentBlue text-slate-950 font-black' : 'bg-white/5 hover:bg-white/10 text-slate-300'" class="px-5 py-2.5 rounded-full transition-all badge-ar">
+                        اللغات
+                    </button>
+                    <button @click="activeFilter = 'math'" :class="activeFilter === 'math' ? 'bg-gradient-to-l from-neonBlue to-accentBlue text-slate-950 font-black' : 'bg-white/5 hover:bg-white/10 text-slate-300'" class="px-5 py-2.5 rounded-full transition-all badge-ar">
+                        الرياضيات
+                    </button>
+                </div>
+                <div class="order-1 md:order-2 text-right">
+                    <span class="text-xs font-bold tracking-widest text-neonPurple bg-neonPurple/10 px-4 py-1.5 rounded-full badge-ar">استكشف مهماتنا</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black mt-4 text-white">معرضنا التعليمي</h2>
+                    <p class="text-slate-400 mt-2 max-w-xl">انقر على أي درس لمشاهدة محاكاة تفاعلية للحلقة السينمائية.</p>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Card 1: Science -->
+                <div x-show="activeFilter === 'all' || activeFilter === 'science'"
+                     x-transition
+                     class="glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-neonBlue/40 card-hover"
+                     @click="showModal = true; modalTitle = 'رحلة المجموعة الشمسية'; modalDesc = 'يأخذ بيبو الصغير سارة في رحلة خيالية عبر حلقات زحل ليتعلما معاً قوانين الجاذبية والكواكب.'; modalTag = 'علوم وفضاء'; modalColor = 'blue'">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" alt="علوم الفضاء" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/95 via-darkBg/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-neonBlue text-darkBg text-[10px] font-black px-3 py-1 rounded-full uppercase badge-ar">علوم وفضاء</div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/30">
+                            <span class="w-14 h-14 rounded-full bg-neonBlue text-darkBg flex items-center justify-center text-xl shadow-[0_0_25px_rgba(0,240,255,0.6)]">
+                                <i class="fa-solid fa-play mr-0.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-neonBlue font-bold" style="font-family:'Cairo',sans-serif;">الصف ٣-٦ • الحلقة الأولى</span>
+                        <h3 class="font-display text-lg font-black text-white mt-1.5 mb-2">رحلة المجموعة الشمسية</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">تعرّف على الجاذبية والدوران والغلاف الجوي مع نماذج فضائية سينمائية مذهلة.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center text-[11px] text-slate-400">
+                            <span class="text-neonBlue">دعم ثنائي اللغة <i class="fa-solid fa-circle-check mr-1"></i></span>
+                            <span><i class="fa-regular fa-clock ml-1"></i> ٣ دقائق ٤٥ ثانية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Language -->
+                <div x-show="activeFilter === 'all' || activeFilter === 'language'"
+                     x-transition
+                     class="glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-neonPurple/40 card-hover"
+                     @click="showModal = true; modalTitle = 'الحروف العربية والفونيكس'; modalDesc = 'رسوم متحركة عالية الطاقة تُجسّد أشكال الحروف بأشياء حقيقية كالأسد والتفاحة ونجوم الصحراء.'; modalTag = 'اللغات'; modalColor = 'purple'">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=80&w=800" alt="تعلم الحروف" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/95 via-darkBg/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-neonPurple text-white text-[10px] font-black px-3 py-1 rounded-full badge-ar">عربي - إنجليزي</div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/30">
+                            <span class="w-14 h-14 rounded-full bg-neonPurple text-white flex items-center justify-center text-xl shadow-[0_0_25px_rgba(171,34,255,0.6)]">
+                                <i class="fa-solid fa-play mr-0.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-neonPurple font-bold" style="font-family:'Cairo',sans-serif;">رياض الأطفال • الحلقة الثالثة</span>
+                        <h3 class="font-display text-lg font-black text-white mt-1.5 mb-2">الحروف العربية والفونيكس</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">تصوير الحروف العربية بأجسام ثلاثية الأبعاد مضحكة تتحرك على إيقاعات لا تُنسى.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center text-[11px] text-slate-400">
+                            <span class="text-neonPurple">تعليق صوتي مزدوج <i class="fa-solid fa-circle-check mr-1"></i></span>
+                            <span><i class="fa-regular fa-clock ml-1"></i> ٥ دقائق ١٢ ثانية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Math -->
+                <div x-show="activeFilter === 'all' || activeFilter === 'math'"
+                     x-transition
+                     class="glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-cyan-400/40 card-hover"
+                     @click="showModal = true; modalTitle = 'الكسور مع روبوتات المطبخ'; modalDesc = 'طهاة روبوتيون مرحون يقسمون العجين والمكونات لتعليم البسط والمقام وجمع الكسور بطريقة عملية وممتعة.'; modalTag = 'الرياضيات'; modalColor = 'cyan'">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=800" alt="رياضيات البيتزا" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/95 via-darkBg/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-cyan-400 text-darkBg text-[10px] font-black px-3 py-1 rounded-full badge-ar">الرياضيات</div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/30">
+                            <span class="w-14 h-14 rounded-full bg-cyan-400 text-darkBg flex items-center justify-center text-xl shadow-[0_0_25px_rgba(34,211,238,0.6)]">
+                                <i class="fa-solid fa-play mr-0.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-cyan-400 font-bold" style="font-family:'Cairo',sans-serif;">الصف ١-٣ • الحلقة الرابعة</span>
+                        <h3 class="font-display text-lg font-black text-white mt-1.5 mb-2">الكسور مع روبوتات المطبخ</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">تعلم قيم الكسور عملياً بتقسيم البيتزا الرقمية ثلاثية الأبعاد مع الروبوتات.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center text-[11px] text-slate-400">
+                            <span class="text-cyan-400">اختبار تفاعلي <i class="fa-solid fa-circle-check mr-1"></i></span>
+                            <span><i class="fa-regular fa-clock ml-1"></i> ٤ دقائق ١٠ ثوانٍ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Science/Physics -->
+                <div x-show="activeFilter === 'all' || activeFilter === 'science'"
+                     x-transition
+                     class="glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-neonPurple/40 card-hover"
+                     @click="showModal = true; modalTitle = 'أسرار الكهرباء'; modalDesc = 'إلكترون اسمه إيدي يسافر عبر عالم لوحات الدوائر الكهربائية ليشرح كيف تنتقل الطاقة وتضيء المصابيح.'; modalTag = 'الفيزياء'; modalColor = 'purple'">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800" alt="الكهرباء" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/95 via-darkBg/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-neonPurple text-white text-[10px] font-black px-3 py-1 rounded-full badge-ar">الفيزياء</div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/30">
+                            <span class="w-14 h-14 rounded-full bg-neonPurple text-white flex items-center justify-center text-xl shadow-[0_0_25px_rgba(171,34,255,0.6)]">
+                                <i class="fa-solid fa-play mr-0.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-neonPurple font-bold" style="font-family:'Cairo',sans-serif;">الصف ٥-٧ • الحلقة الثانية</span>
+                        <h3 class="font-display text-lg font-black text-white mt-1.5 mb-2">أسرار الكهرباء</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">شاهد الشرارات تتطاير والتيارات تنتقل عبر دوائر كهربائية ثلاثية الأبعاد نيون ساحرة.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center text-[11px] text-slate-400">
+                            <span class="text-neonPurple">صوت عربي/إنجليزي <i class="fa-solid fa-circle-check mr-1"></i></span>
+                            <span><i class="fa-regular fa-clock ml-1"></i> ٦ دقائق ٢٠ ثانية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Language Vocab -->
+                <div x-show="activeFilter === 'all' || activeFilter === 'language'"
+                     x-transition
+                     class="glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-neonBlue/40 card-hover"
+                     @click="showModal = true; modalTitle = 'بيبو وغابة المفردات السحرية'; modalDesc = 'رحلة في غابات بصرية حيث تظهر المترادفات كزهور نيون متفتحة والأسماء كأشجار قديمة راسخة.'; modalTag = 'المفردات'; modalColor = 'blue'">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" alt="تعلم المفردات" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/95 via-darkBg/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-neonBlue text-darkBg text-[10px] font-black px-3 py-1 rounded-full badge-ar">المفردات</div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/30">
+                            <span class="w-14 h-14 rounded-full bg-neonBlue text-darkBg flex items-center justify-center text-xl shadow-[0_0_25px_rgba(0,240,255,0.6)]">
+                                <i class="fa-solid fa-play mr-0.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-neonBlue font-bold" style="font-family:'Cairo',sans-serif;">الصف ١-٤ • الحلقة الخامسة</span>
+                        <h3 class="font-display text-lg font-black text-white mt-1.5 mb-2">بيبو وغابة المفردات</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">تعلم الأسماء والأفعال التعبيرية بتفاعل مع شخصيات روبوتية محاورة رائعة.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center text-[11px] text-slate-400">
+                            <span class="text-neonBlue">عربي/إنجليزي <i class="fa-solid fa-circle-check mr-1"></i></span>
+                            <span><i class="fa-regular fa-clock ml-1"></i> ٣ دقائق ٥٠ ثانية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Science Ecosystem -->
+                <div x-show="activeFilter === 'all' || activeFilter === 'science'"
+                     x-transition
+                     class="glass rounded-2xl overflow-hidden group cursor-pointer border border-white/5 hover:border-neonPurple/40 card-hover"
+                     @click="showModal = true; modalTitle = 'سلسلة الغذاء في الشعاب المرجانية'; modalDesc = 'رحلة إلى أعماق البحر حيث تتفاعل مخلوقات بحرية ذكية بيولومينيسنت لشرح قواعد السلسلة الغذائية.'; modalTag = 'الأنظمة البيئية'; modalColor = 'purple'">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800" alt="علم الأحياء" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg/95 via-darkBg/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-neonPurple text-white text-[10px] font-black px-3 py-1 rounded-full badge-ar">الأنظمة البيئية</div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/30">
+                            <span class="w-14 h-14 rounded-full bg-neonPurple text-white flex items-center justify-center text-xl shadow-[0_0_25px_rgba(171,34,255,0.6)]">
+                                <i class="fa-solid fa-play mr-0.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-neonPurple font-bold" style="font-family:'Cairo',sans-serif;">الصف ٤-٦ • الحلقة السادسة</span>
+                        <h3 class="font-display text-lg font-black text-white mt-1.5 mb-2">سلسلة الغذاء المرجانية</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">تتبّع انتقال الطاقة من الكائنات المجهرية المرجانية حتى المفترسات البحرية الكبرى.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center text-[11px] text-slate-400">
+                            <span class="text-neonPurple">جودة 4K <i class="fa-solid fa-circle-check mr-1"></i></span>
+                            <span><i class="fa-regular fa-clock ml-1"></i> ٥ دقائق ٥ ثوانٍ</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div x-show="showModal" x-transition class="fixed inset-0 z-50 flex items-center justify-center px-4">
+            <div class="fixed inset-0 bg-black/90 backdrop-blur-lg" @click="showModal = false"></div>
+            <div class="glass rounded-3xl overflow-hidden max-w-2xl w-full z-10 border border-white/15 shadow-2xl relative">
+                <button @click="showModal = false" class="absolute top-4 left-4 text-slate-400 hover:text-white bg-white/10 hover:bg-white/20 w-9 h-9 rounded-full flex items-center justify-center transition-all z-20">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="aspect-video w-full bg-slate-950 relative flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1000" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30">
+                    <div class="scan-overlay z-10"></div>
+                    <div class="z-20 text-center flex flex-col items-center">
+                        <span class="w-16 h-16 rounded-full bg-gradient-to-l from-neonBlue to-neonPurple text-slate-900 flex items-center justify-center text-xl shadow-[0_0_35px_rgba(0,240,255,0.7)] cursor-pointer hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-play mr-0.5"></i>
+                        </span>
+                        <p class="text-xs text-slate-300 font-mono mt-4 bg-black/60 px-4 py-1.5 rounded-full border border-white/10" style="font-family:'Cairo',sans-serif;">معاينة المحاكاة ثلاثية الأبعاد نشطة</p>
+                    </div>
+                </div>
+                <div class="p-8 text-right">
+                    <span class="text-xs bg-neonBlue/10 text-neonBlue font-bold px-3 py-1 rounded-full badge-ar" x-text="modalTag"></span>
+                    <h3 class="font-display text-2xl font-black text-white mt-3 mb-2" x-text="modalTitle"></h3>
+                    <p class="text-slate-300 text-sm leading-relaxed" x-text="modalDesc"></p>
+                    <div class="mt-6 flex flex-wrap gap-3 justify-end">
+                        <button @click="showModal = false" class="bg-white/5 border border-white/10 text-slate-300 hover:text-white text-xs font-semibold px-5 py-3 rounded-xl hover:bg-white/10 transition-all">
+                            إغلاق المعاينة
+                        </button>
+                        <a href="#prompt-wizard" @click="showModal = false" class="bg-gradient-to-l from-neonBlue to-accentBlue text-slate-950 text-xs font-black px-5 py-3 rounded-xl hover:shadow-[0_0_15px_rgba(0,240,255,0.5)] transition-all">
+                            اطلب درساً بهذا الأسلوب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════ PROCESS ═══════════════════════════════════ -->
+    <section id="process" class="py-24 px-6 relative bg-darkBg/80 border-t border-b border-white/5 z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-xs font-bold tracking-widest text-neonBlue bg-neonBlue/10 px-4 py-1.5 rounded-full badge-ar">٣ خطوات بسيطة</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-black mt-5 text-white">كيف يصنع بيبو_ستوديو السحر؟</h2>
+                <p class="text-slate-400 mt-3">يندمج نظامنا الحديث بسلاسة مع تخطيطك التعليمي اليومي.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-16 relative">
+                <div class="hidden lg:block absolute top-1/4 right-1/4 left-1/4 h-0.5 bg-gradient-to-l from-neonBlue to-neonPurple z-0"></div>
+
+                <div class="flex flex-col items-center text-center relative z-10">
+                    <div class="w-20 h-20 rounded-full bg-darkBg border-2 border-neonBlue flex items-center justify-center font-display text-2xl font-black text-neonBlue mb-6 shadow-[0_0_20px_rgba(0,240,255,0.2)] relative">
+                        ٠١
+                        <div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-neonBlue/30 animate-ping"></div>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">أدخل تفاصيل درسك</h3>
+                    <p class="text-slate-400 text-sm max-w-xs leading-relaxed">
+                        أدخل المرحلة الدراسية والموضوع العلمي أو السردي والنتائج التعليمية المطلوبة في محرك الأفكار.
+                    </p>
+                    <div class="mt-6 glass px-4 py-3 rounded-xl border border-white/5 text-xs text-neonBlue font-bold badge-ar">
+                        <i class="fa-solid fa-keyboard ml-2"></i> ٣٠ ثانية فقط
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center text-center relative z-10">
+                    <div class="w-20 h-20 rounded-full bg-darkBg border-2 border-neonPurple flex items-center justify-center font-display text-2xl font-black text-neonPurple mb-6 shadow-[0_0_20px_rgba(171,34,255,0.2)] relative">
+                        ٠٢
+                        <div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-neonPurple/30 animate-ping" style="animation-delay:0.5s"></div>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">المعالجة بالذكاء الاصطناعي</h3>
+                    <p class="text-slate-400 text-sm max-w-xs leading-relaxed">
+                        نموذجنا المتخصص يُنشئ حوارات الشخصيات، ويدمج روبوت المرشد، ويُصيّر المرئيات عالية الجودة.
+                    </p>
+                    <div class="mt-6 glass px-4 py-3 rounded-xl border border-white/5 text-xs text-neonPurple font-bold badge-ar">
+                        <i class="fa-solid fa-microchip ml-2"></i> معالجة آنية
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center text-center relative z-10">
+                    <div class="w-20 h-20 rounded-full bg-darkBg border-2 border-neonBlue flex items-center justify-center font-display text-2xl font-black text-neonBlue mb-6 shadow-[0_0_20px_rgba(0,240,255,0.2)] relative">
+                        ٠٣
+                        <div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-neonBlue/30 animate-ping" style="animation-delay:1s"></div>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">حمّل وأبهر طلابك</h3>
+                    <p class="text-slate-400 text-sm max-w-xs leading-relaxed">
+                        استلم الفيديو ثنائي اللغة مع الاختبارات التفاعلية المرفقة، جاهزاً فوراً للعرض على السبورات الذكية.
+                    </p>
+                    <div class="mt-6 glass px-4 py-3 rounded-xl border border-white/5 text-xs text-neonBlue font-bold badge-ar">
+                        <i class="fa-solid fa-download ml-2"></i> جودة 4K UHD
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════ VISION ═══════════════════════════════════ -->
+    <section id="vision" class="py-24 px-6 relative bg-darkBg z-10">
+        <div class="max-w-7xl mx-auto glass rounded-3xl border border-white/5 p-8 md:p-16 overflow-hidden relative">
+            <div class="absolute -left-32 -bottom-32 w-96 h-96 bg-neonBlue/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute -right-20 top-10 w-64 h-64 bg-neonPurple/10 rounded-full blur-[80px] pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Founder Right Column (RTL) -->
+                <div class="lg:col-span-4 flex flex-col items-center lg:items-end text-center lg:text-right">
+                    <div class="w-40 h-40 rounded-full p-1 bg-gradient-to-tl from-neonBlue via-purple-600 to-neonPurple mb-6 relative">
+                        <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+                            <span class="font-display text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-neonBlue to-neonPurple">م.د</span>
+                        </div>
+                        <div class="absolute bottom-1 left-1 bg-neonBlue text-slate-950 text-[9px] font-black px-2 py-1 rounded-full border border-darkBg badge-ar">
+                            المؤسس
+                        </div>
+                    </div>
+                    <h4 class="font-display text-2xl font-black text-white">مصطفى عبد العال دحروج</h4>
+                    <p class="text-xs text-neonBlue font-bold uppercase tracking-wider mt-1" style="letter-spacing:0.1em">المؤسس والمدير الإبداعي</p>
+                    <p class="text-[11px] text-slate-400 mt-1">بيبو_جن_ستوديو</p>
+
+                    <!-- Social Links -->
+                    <div class="flex gap-3 mt-5">
+                        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center text-slate-400 hover:text-neonBlue border border-white/5 hover:border-neonBlue/30 transition-all text-sm">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center text-slate-400 hover:text-neonPurple border border-white/5 hover:border-neonPurple/30 transition-all text-sm">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center text-slate-400 hover:text-neonBlue border border-white/5 hover:border-neonBlue/30 transition-all text-sm">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Vision Text Left Column -->
+                <div class="lg:col-span-8 space-y-6 text-right">
+                    <span class="text-xs text-neonPurple font-bold uppercase tracking-widest badge-ar">
+                        <i class="fa-solid fa-quote-right text-lg ml-2"></i> كلمة المؤسس
+                    </span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-black text-white leading-tight">
+                        "كل طفل يستحق معلماً علمياً ملهماً لا ينفد منه الإبداع أبداً."
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-loose">
+                        في <strong class="text-neonBlue">بيبو_جن_ستوديو</strong>، رأينا أن المناهج الدراسية التقليدية تكافح لاستقطاب انتباه الأطفال في عالم فائق الرقمنة. من خلال دمج روايات الشخصيات ثلاثية الأبعاد الجميلة مع سرعة محركات الذكاء الاصطناعي المخصصة، نُمكّن المعلمين من بناء دروس مصغرة بأسلوب بيكسار في ثوانٍ. هذا ليس مجرد متعة — بل كسر الحواجز الجغرافية وزرع فضول العلوم في قلوب أجيالنا القادمة.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4 justify-end">
+                        <div class="glass border border-neonBlue/20 px-5 py-3 rounded-xl text-center gradient-border">
+                            <p class="text-2xl font-black text-neonBlue neon-text" style="font-family:'Cairo',sans-serif;">١٠×</p>
+                            <p class="text-[9px] text-slate-400 uppercase font-bold mt-0.5">تعزيز الاستيعاب</p>
+                        </div>
+                        <div class="glass border border-neonPurple/20 px-5 py-3 rounded-xl text-center">
+                            <p class="text-2xl font-black text-neonPurple" style="font-family:'Cairo',sans-serif;">صفر</p>
+                            <p class="text-[9px] text-slate-400 uppercase font-bold mt-0.5">تأخر في المعالجة</p>
+                        </div>
+                        <div class="glass border border-white/10 px-5 py-3 rounded-xl text-center">
+                            <p class="text-2xl font-black text-white" style="font-family:'Cairo',sans-serif;">ع / إ</p>
+                            <p class="text-[9px] text-slate-400 uppercase font-bold mt-0.5">لغتان متكاملتان</p>
+                        </div>
+                        <div class="glass border border-white/10 px-5 py-3 rounded-xl text-center">
+                            <p class="text-2xl font-black text-neonGold" style="font-family:'Cairo',sans-serif;">٢٤/٧</p>
+                            <p class="text-[9px] text-slate-400 uppercase font-bold mt-0.5">متاح دائماً</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════ PROMPT WIZARD ═══════════════════════════════════ -->
+    <section id="prompt-wizard" class="py-24 px-6 relative bg-gradient-to-b from-darkBg to-slate-950 z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest text-neonBlue bg-neonBlue/10 px-4 py-1.5 rounded-full badge-ar">معالج الأفكار التفاعلي</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-black mt-5 text-white">ابنِ فكرة رسومك المتحركة</h2>
+                <p class="text-slate-400 mt-3">يمكن للمعلمين ومديري المدارس تخصيص وطلب نموذج رسوم متحركة مميز وشخصي فوراً.</p>
+            </div>
+
+            <div class="glass rounded-3xl border border-white/10 shadow-2xl p-6 md:p-12"
+                 x-data="{
+                    step: 1,
+                    grade: 'ابتدائي',
+                    subject: 'العلوم',
+                    lang: 'عربي وإنجليزي',
+                    tone: 'قصصي وفضولي',
+                    topicDetails: '',
+                    email: '',
+                    schoolName: '',
+                    isSubmitted: false,
+                    isLoading: false,
+                    loadMsg: 'بيبو يُجهّز الإبداع... ✨',
+                    wizardPrompt: '',
+                    wizardImageUrl: '',
+                    wizardSentences: [],
+                    imgLoading: false,
+                    async submitForm() {
+                        if (!this.topicDetails.trim()) { alert('يرجى كتابة موضوع الدرس أولاً'); return; }
+                        const apiKey = localStorage.getItem('bibo_or_key');
+                        if (!apiKey) { alert('يرجى إدخال مفتاح OpenRouter أولاً في قسم "مولّد الذكاء الاصطناعي" أدناه'); document.getElementById('ai-generator').scrollIntoView({behavior:'smooth'}); return; }
+                        this.isLoading = true; this.isSubmitted = false;
+                        try {
+                            this.loadMsg = 'بيبو يكتب البرومبت... ✍️';
+                            const prompt = `You are an expert at creating AI prompts for educational Pixar 3D animations for children.
+Grade: ${this.grade}, Subject: ${this.subject}, Topic: ${this.topicDetails}, Style: ${this.tone}, Language: ${this.lang}
+Reply ONLY with valid JSON, no extra text, no backticks:
+{"promptAr":"برومبت عربي احترافي 120 كلمة مع روبوت بيبو","imageDesc":"Pixar 3D cute robot teacher Bibo, ${this.subject}, ${this.topicDetails}, colorful, cinematic, child-friendly","sentences":["جملة تعليمية 1","جملة 2","جملة 3","جملة 4"]}`;
+                            const parsed = await callOpenRouter(apiKey, prompt);
+                            this.wizardPrompt    = parsed.promptAr  || '';
+                            this.wizardSentences = parsed.sentences || [];
+                            this.loadMsg = 'جاري رسم الصورة... 🎨';
+                            this.imgLoading = true;
+                            const cleanT = this.topicDetails.replace(/[^\w\s]/g,'').trim().substring(0,40);
+                            const wPrompt = `Pixar 3D cute robot teacher Bibo ${this.subject} ${cleanT} colorful classroom cinematic lighting child friendly`;
+                            const seed = Math.floor(Math.random() * 99999);
+                            // جرّب model=flux أولاً ثم turbo
+                            const url1 = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(wPrompt) + '?width=800&height=450&seed=' + seed + '&nologo=true&model=flux';
+                            const url2 = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(wPrompt) + '?width=800&height=450&seed=' + (seed+1) + '&nologo=true&model=turbo';
+                            const t = new Image();
+                            const timer = setTimeout(() => { t.src=''; this.wizardImageUrl = url2; }, 20000);
+                            t.onload  = () => { clearTimeout(timer); this.wizardImageUrl = url1; this.imgLoading = false; };
+                            t.onerror = () => { clearTimeout(timer); this.wizardImageUrl = url2; };
+                            t.src = url1;
+                        } catch(e) { this.wizardPrompt = '⚠️ خطأ: ' + e.message; }
+                        this.isLoading = false; this.isSubmitted = true;
+                    },
+                    copyWizardPrompt() {
+                        navigator.clipboard.writeText(this.wizardPrompt);
+                        alert('تم النسخ! ✅');
+                    },
+                    scrollToAIGen() {
+                        document.getElementById('ai-generator').scrollIntoView({behavior:'smooth'});
+                    }
+                 }">
+
+                <!-- Step indicators -->
+                <div class="flex items-center justify-center mb-10 gap-0 max-w-sm mx-auto relative">
+                    <div class="absolute left-0 right-0 top-4 h-0.5 bg-white/10 z-0"></div>
+                    <div class="flex justify-between w-full relative z-10">
+                        <div class="flex flex-col items-center">
+                            <div :class="step >= 1 ? 'bg-neonBlue text-darkBg shadow-[0_0_12px_rgba(0,240,255,0.5)]' : 'bg-slate-800 text-slate-500'"
+                                 class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs transition-all duration-300">١</div>
+                            <span class="text-[10px] text-slate-400 mt-1.5 font-bold badge-ar">نطاق الدرس</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div :class="step >= 2 ? 'bg-neonBlue text-darkBg shadow-[0_0_12px_rgba(0,240,255,0.5)]' : 'bg-slate-800 text-slate-500'"
+                                 class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs transition-all duration-300">٢</div>
+                            <span class="text-[10px] text-slate-400 mt-1.5 font-bold badge-ar">الأسلوب واللغة</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div :class="step >= 3 ? 'bg-neonPurple text-white shadow-[0_0_12px_rgba(171,34,255,0.5)]' : 'bg-slate-800 text-slate-500'"
+                                 class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs transition-all duration-300">٣</div>
+                            <span class="text-[10px] text-slate-400 mt-1.5 font-bold badge-ar">تفاصيل الموضوع</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <div x-show="!isSubmitted">
+
+                        <!-- Step 1 -->
+                        <div x-show="step === 1" x-transition:enter="transition ease-out duration-300" class="space-y-7">
+                            <div>
+                                <label class="block text-xs font-black text-slate-300 uppercase tracking-wider mb-3 badge-ar">المرحلة الدراسية المستهدفة</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <template x-for="g in ['رياض أطفال', 'ابتدائي', 'إعدادي', 'ثانوي']">
+                                        <button @click="grade = g"
+                                                :class="grade === g ? 'border-neonBlue bg-neonBlue/10 text-white shadow-[0_0_10px_rgba(0,240,255,0.2)]' : 'border-white/5 bg-white/5 text-slate-400'"
+                                                class="px-4 py-3 rounded-xl border text-sm font-bold hover:border-white/20 transition-all badge-ar">
+                                            <span x-text="g"></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-300 uppercase tracking-wider mb-3 badge-ar">المادة الدراسية</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <template x-for="s in ['العلوم', 'الرياضيات', 'اللغات', 'القصص الأخلاقية']">
+                                        <button @click="subject = s"
+                                                :class="subject === s ? 'border-neonPurple bg-neonPurple/10 text-white shadow-[0_0_10px_rgba(171,34,255,0.2)]' : 'border-white/5 bg-white/5 text-slate-400'"
+                                                class="px-4 py-3 rounded-xl border text-sm font-bold hover:border-white/20 transition-all badge-ar">
+                                            <span x-text="s"></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="pt-4 flex justify-start">
+                                <button @click="step = 2" class="bg-gradient-to-l from-neonBlue to-accentBlue text-slate-950 font-black px-7 py-3 rounded-xl hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-left"></i> متابعة
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div x-show="step === 2" x-transition:enter="transition ease-out duration-300" class="space-y-7">
+                            <div>
+                                <label class="block text-xs font-black text-slate-300 uppercase tracking-wider mb-3 badge-ar">اللغة المطلوبة</label>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <template x-for="l in ['إنجليزي فقط', 'عربي فقط', 'عربي وإنجليزي']">
+                                        <button @click="lang = l"
+                                                :class="lang === l ? 'border-neonBlue bg-neonBlue/10 text-white shadow-[0_0_10px_rgba(0,240,255,0.2)]' : 'border-white/5 bg-white/5 text-slate-400'"
+                                                class="px-4 py-3 rounded-xl border text-sm font-bold hover:border-white/20 transition-all badge-ar">
+                                            <span x-text="l"></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-300 uppercase tracking-wider mb-3 badge-ar">أسلوب السرد</label>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <template x-for="t in ['قصصي وفضولي', 'مدرب روبوتي', 'برنامج مسابقات مثير']">
+                                        <button @click="tone = t"
+                                                :class="tone === t ? 'border-neonPurple bg-neonPurple/10 text-white shadow-[0_0_10px_rgba(171,34,255,0.2)]' : 'border-white/5 bg-white/5 text-slate-400'"
+                                                class="px-4 py-3 rounded-xl border text-sm font-bold hover:border-white/20 transition-all badge-ar">
+                                            <span x-text="t"></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="pt-4 flex justify-between">
+                                <button @click="step = 1" class="border border-white/10 bg-white/5 text-slate-300 hover:text-white font-bold px-7 py-3 rounded-xl transition-all">
+                                    رجوع
+                                </button>
+                                <button @click="step = 3" class="bg-gradient-to-l from-neonBlue to-accentBlue text-slate-950 font-black px-7 py-3 rounded-xl hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-left"></i> متابعة
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div x-show="step === 3" x-transition:enter="transition ease-out duration-300" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-black text-slate-300 uppercase tracking-wider mb-2 badge-ar">اسم المدرسة / الأكاديمية</label>
+                                    <input type="text" x-model="schoolName" placeholder="مثال: أكاديمية النور" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-neonBlue transition-colors text-right">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-black text-slate-300 uppercase tracking-wider mb-2 badge-ar">البريد الإلكتروني *</label>
+                                    <input type="email" x-model="email" required placeholder="مثال: principal@school.edu" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-neonBlue transition-colors text-right">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-300 uppercase tracking-wider mb-2 badge-ar">ما هو الموضوع الدراسي الذي نُحييه؟</label>
+                                <textarea x-model="topicDetails" rows="4" placeholder="مثال: علوم الصف الرابع - اشرح الفرق بين الطاقة الحركية والحرارة من خلال قصة روبوتات ظريفة..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-neonBlue transition-colors text-right resize-none"></textarea>
+                            </div>
+
+                            <!-- Live prompt preview -->
+                            <div class="p-4 bg-slate-950/90 rounded-xl border border-neonBlue/10 space-y-2 shimmer">
+                                <span class="text-[9px] font-black text-emerald-400 uppercase tracking-widest badge-ar">
+                                    <i class="fa-solid fa-terminal ml-1"></i> معاينة الفكرة المُولَّدة بالذكاء الاصطناعي
+                                </span>
+                                <p class="text-[12px] text-slate-300 leading-relaxed" style="font-family:'Cairo',sans-serif; direction:rtl;">
+                                    "أنشئ حلقة <span class="text-neonBlue font-bold" x-text="subject"></span> لمرحلة <span class="text-neonPurple font-bold" x-text="grade"></span> مع سرد <span class="text-neonBlue font-bold" x-text="lang"></span>. أسلوب القصة: <span class="text-neonPurple font-bold" x-text="tone"></span>. الموضوع الرئيسي: <span class="italic text-slate-400" x-text="topicDetails || 'موضوعك الدراسي المطلوب'"></span>"
+                                </p>
+                            </div>
+
+                            <div class="pt-4 flex justify-between">
+                                <button @click="step = 2" class="border border-white/10 bg-white/5 text-slate-300 hover:text-white font-bold px-7 py-3 rounded-xl transition-all">
+                                    رجوع
+                                </button>
+                                <button @click="submitForm()" class="bg-gradient-to-l from-neonBlue to-neonPurple text-slate-950 font-black px-8 py-3.5 rounded-xl hover:shadow-[0_0_25px_rgba(171,34,255,0.5)] transition-all flex items-center gap-2">
+                                    ولّد الرسوم المتحركة الآن! 🎬
+                                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LOADING STATE (wizard) -->
+                    <div x-show="isLoading" class="text-center py-12 space-y-5">
+                        <div class="flex justify-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-neonBlue animate-bounce" style="animation-delay:0s"></div>
+                            <div class="w-3 h-3 rounded-full bg-neonPurple animate-bounce" style="animation-delay:0.15s"></div>
+                            <div class="w-3 h-3 rounded-full bg-neonBlue animate-bounce" style="animation-delay:0.3s"></div>
+                        </div>
+                        <p class="text-slate-400 text-sm badge-ar" x-text="loadMsg">بيبو يُجهّز الإبداع... ✨</p>
+                    </div>
+
+                    <!-- SUCCESS + AI RESULTS -->
+                    <div x-show="isSubmitted" x-transition class="space-y-6 py-4">
+                        <!-- Success header -->
+                        <div class="text-center space-y-3">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-l from-neonBlue to-neonPurple p-1 mx-auto">
+                                <div class="w-full h-full rounded-full bg-darkBg flex items-center justify-center text-2xl text-neonBlue">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-display text-2xl font-black text-white">تم توليد محتواك! ✨</h3>
+                            <p class="text-slate-400 text-xs badge-ar">مادة: <strong class="text-neonBlue" x-text="subject"></strong> — مرحلة: <strong class="text-neonPurple" x-text="grade"></strong></p>
+                        </div>
+
+                        <!-- Generated Image -->
+                        <div class="space-y-2">
+                            <p class="text-xs font-black text-slate-300 text-right badge-ar">
+                                <i class="fa-solid fa-image t-c1 ml-1"></i> الصورة المولَّدة
+                            </p>
+                            <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-slate-950/50 min-h-[220px] flex items-center justify-center">
+                                <div x-show="imgLoading" class="text-center space-y-2 py-8">
+                                    <div class="w-10 h-10 mx-auto rounded-full border-2 border-neonBlue/30 border-t-neonBlue animate-spin"></div>
+                                    <p class="text-slate-400 text-xs badge-ar">جاري توليد الصورة...</p>
+                                </div>
+                                <img x-show="wizardImageUrl" :src="wizardImageUrl"
+                                     x-on:load="imgLoading=false"
+                                     x-on:error="imgLoading=false; wizardImageUrl=''"
+                                     class="w-full h-auto rounded-2xl" alt="صورة مولَّدة">
+                                <div x-show="!imgLoading && !wizardImageUrl" class="text-center py-8">
+                                    <p class="text-slate-500 text-xs badge-ar">⚠️ تعذّر تحميل الصورة</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prompt Preview -->
+                        <div x-show="wizardPrompt" class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <button @click="copyWizardPrompt()" class="text-xs t-c1 glass px-3 py-1.5 rounded-lg border t-border-c1-30 flex items-center gap-1 badge-ar">
+                                    <i class="fa-solid fa-copy"></i> نسخ البرومبت
+                                </button>
+                                <p class="text-xs font-black text-slate-300 badge-ar">
+                                    <i class="fa-solid fa-scroll t-c1 ml-1"></i> البرومبت المُولَّد
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-white/5 rounded-xl p-4 text-xs text-slate-300 leading-relaxed text-right max-h-36 overflow-y-auto"
+                                 style="font-family:'Cairo',sans-serif; direction:rtl;" x-text="wizardPrompt"></div>
+                        </div>
+
+                        <!-- Sentences -->
+                        <div x-show="wizardSentences.length > 0" class="space-y-2">
+                            <p class="text-xs font-black text-slate-300 text-right badge-ar">
+                                <i class="fa-solid fa-list-ul t-c1 ml-1"></i> الجمل التعليمية
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <template x-for="(s, i) in wizardSentences" :key="i">
+                                    <div class="glass rounded-xl p-3 border border-white/5 text-right flex items-start gap-2 justify-end">
+                                        <p class="text-xs text-slate-300 leading-relaxed" style="font-family:'Cairo',sans-serif;" x-text="s"></p>
+                                        <span class="text-xs font-black t-c1 flex-shrink-0 w-6 h-6 t-bg-c1-10 rounded-lg flex items-center justify-center" style="font-family:'Cairo',sans-serif;" x-text="i+1"></span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="flex flex-wrap gap-3 justify-center pt-2">
+                            <button @click="scrollToAIGen()" class="t-grad text-slate-950 font-black px-6 py-3 rounded-xl text-sm flex items-center gap-2 badge-ar">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> توليد أكثر تفصيلاً
+                            </button>
+                            <button @click="isSubmitted=false; step=1; topicDetails=''; wizardPrompt=''; wizardImageUrl=''; wizardSentences=[];"
+                                    class="border border-white/10 bg-white/5 text-slate-300 hover:text-white px-6 py-3 rounded-xl transition-all text-sm font-bold badge-ar">
+                                طلب جديد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════ AI GENERATOR ═══════════════════════════════════ -->
+    <section id="ai-generator" class="py-24 px-6 relative bg-darkBg z-10">
+        <div class="max-w-5xl mx-auto">
+
+            <div class="text-center mb-14">
+                <span class="text-xs font-bold tracking-widest text-emerald-400 bg-emerald-500/10 px-4 py-1.5 rounded-full badge-ar border border-emerald-500/20">🆓 مجاني — OpenRouter + Pollinations</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-black mt-5 text-white">ولّد برومبتك وصورتك فوراً</h2>
+                <p class="text-slate-400 mt-3">نصوص بـ OpenRouter (مجاني) + صور بـ Pollinations (مجاني بدون مفتاح) 🎨</p>
+            </div>
+
+            <div id="aiGenApp" class="glass rounded-3xl border border-white/10 p-6 md:p-10 space-y-8">
+
+                <!-- OPENROUTER KEY -->
+                <div class="glass rounded-2xl border border-emerald-500/20 p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <a href="https://openrouter.ai/keys" target="_blank"
+                           class="text-xs text-emerald-400 hover:underline flex items-center gap-1 badge-ar">
+                            <i class="fa-solid fa-external-link text-[10px]"></i> احصل على مفتاح مجاني
+                        </a>
+                        <p class="text-xs font-black text-emerald-400 badge-ar">
+                            <i class="fa-solid fa-key ml-1"></i> مفتاح OpenRouter
+                            <span class="text-slate-500 font-normal mr-1">(مجاني — $1 credits لآلاف الطلبات)</span>
+                        </p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="saveORKey()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-5 py-3 rounded-xl transition-all text-xs flex items-center gap-2 whitespace-nowrap badge-ar">
+                            <i class="fa-solid fa-floppy-disk"></i> حفظ
+                        </button>
+                        <div class="relative flex-1">
+                            <input type="password" id="orKey"
+                                   placeholder="sk-or-v1-..."
+                                   class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-emerald-400 transition-colors"
+                                   style="direction:ltr; text-align:left;">
+                            <button onclick="toggleORKey()" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                                <i class="fa-solid fa-eye text-sm" id="orEye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="orStatus" class="hidden text-xs text-emerald-400 font-bold badge-ar">
+                        <i class="fa-solid fa-circle-check ml-1"></i> تم حفظ المفتاح ✅
+                    </div>
+                    <!-- How to get key steps -->
+                    <div class="bg-slate-950/50 rounded-xl p-3 space-y-1 text-right">
+                        <p class="text-[10px] text-slate-400 font-bold badge-ar">🔑 خطوات الحصول على المفتاح المجاني:</p>
+                        <p class="text-[10px] text-slate-500 badge-ar">١. افتح <span class="text-emerald-400">openrouter.ai</span> وسجّل بـ Google</p>
+                        <p class="text-[10px] text-slate-500 badge-ar">٢. اضغط Keys ← Create Key</p>
+                        <p class="text-[10px] text-slate-500 badge-ar">٣. انسخ المفتاح (يبدأ بـ sk-or-v1-) والصقه هنا</p>
+                    </div>
+                </div>
+
+                <!-- INPUT FORM -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-black text-slate-300 mb-2 badge-ar">المرحلة الدراسية</label>
+                        <select id="aiGrade" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-neonBlue transition-colors text-right">
+                            <option value="رياض الأطفال">رياض الأطفال (KG)</option>
+                            <option value="المرحلة الابتدائية" selected>المرحلة الابتدائية</option>
+                            <option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
+                            <option value="المرحلة الثانوية">المرحلة الثانوية</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-300 mb-2 badge-ar">المادة الدراسية</label>
+                        <select id="aiSubject" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-neonBlue transition-colors text-right">
+                            <option value="العلوم والأحياء">العلوم والأحياء</option>
+                            <option value="الفيزياء والكيمياء">الفيزياء والكيمياء</option>
+                            <option value="الرياضيات">الرياضيات</option>
+                            <option value="اللغة الإنجليزية" selected>اللغة الإنجليزية</option>
+                            <option value="اللغة العربية">اللغة العربية</option>
+                            <option value="التربية الإسلامية">التربية الإسلامية</option>
+                            <option value="الجغرافيا والتاريخ">الجغرافيا والتاريخ</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-black text-slate-300 mb-2 badge-ar">موضوع الدرس بالتفصيل</label>
+                        <textarea id="aiTopic" rows="3"
+                                  placeholder="مثال: شرح دورة الماء في الطبيعة للصف الثالث مع روبوت اسمه أمطار يسافر من البحر إلى السماء..."
+                                  class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-neonBlue transition-colors text-right resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-300 mb-2 badge-ar">أسلوب السرد</label>
+                        <select id="aiTone" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-neonBlue transition-colors text-right">
+                            <option value="قصة مغامرة مشوقة">قصة مغامرة مشوقة</option>
+                            <option value="مدرب روبوتي محفز" selected>مدرب روبوتي محفز</option>
+                            <option value="برنامج مسابقات تفاعلي">برنامج مسابقات تفاعلي</option>
+                            <option value="حوار بين طفل وروبوت">حوار بين طفل وروبوت</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-300 mb-2 badge-ar">اللغة</label>
+                        <select id="aiLang" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-200 text-sm focus:outline-none focus:border-neonBlue transition-colors text-right">
+                            <option value="عربي وإنجليزي" selected>عربي وإنجليزي (ثنائي)</option>
+                            <option value="عربي فقط">عربي فقط</option>
+                            <option value="إنجليزي فقط">إنجليزي فقط</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- GENERATE BUTTON -->
+                <div class="flex justify-center pt-2">
+                    <button onclick="generateAll()"
+                            id="generateBtn"
+                            class="bg-gradient-to-l from-neonBlue via-accentBlue to-neonPurple text-white font-black px-10 py-4 rounded-2xl hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition-all flex items-center gap-3 text-base badge-ar">
+                        <i class="fa-solid fa-wand-magic-sparkles text-neonGold"></i>
+                        ولّد البرومبت والصورة معاً!
+                    </button>
+                </div>
+
+                <!-- LOADING STATE -->
+                <div id="loadingState" class="hidden text-center py-8 space-y-4">
+                    <div class="flex justify-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-neonBlue animate-bounce" style="animation-delay:0s"></div>
+                        <div class="w-3 h-3 rounded-full bg-neonPurple animate-bounce" style="animation-delay:0.15s"></div>
+                        <div class="w-3 h-3 rounded-full bg-neonBlue animate-bounce" style="animation-delay:0.3s"></div>
+                    </div>
+                    <p id="loadingMsg" class="text-slate-400 text-sm badge-ar">بيبو يُجهّز الإبداع... ✨</p>
+                </div>
+
+                <!-- RESULTS -->
+                <div id="resultsArea" class="hidden space-y-8">
+
+                    <!-- DIVIDER -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex-1 h-px bg-gradient-to-l from-neonBlue/30 to-transparent"></div>
+                        <span class="text-xs text-neonBlue font-bold badge-ar px-3 py-1 glass rounded-full border border-neonBlue/20">النتائج</span>
+                        <div class="flex-1 h-px bg-gradient-to-r from-neonBlue/30 to-transparent"></div>
+                    </div>
+
+                    <!-- TWO COLUMNS: Prompt + Image -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                        <!-- PROMPT OUTPUT -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <button onclick="copyPrompt('promptAr')" class="text-xs text-neonBlue hover:text-white glass px-3 py-1.5 rounded-lg border border-neonBlue/20 hover:border-neonBlue/50 transition-all flex items-center gap-1.5 badge-ar">
+                                    <i class="fa-solid fa-copy"></i> نسخ
+                                </button>
+                                <h4 class="font-display font-black text-white text-sm">
+                                    <i class="fa-solid fa-comment-dots text-neonBlue ml-2"></i>
+                                    البرومبت بالعربي
+                                </h4>
+                            </div>
+                            <div id="promptAr"
+                                 class="bg-slate-950/80 border border-neonBlue/15 rounded-2xl p-5 text-sm text-slate-300 leading-loose text-right min-h-[180px]"
+                                 style="font-family:'Cairo',sans-serif; direction:rtl; white-space:pre-wrap;"></div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <button onclick="copyPrompt('promptEn')" class="text-xs text-neonPurple hover:text-white glass px-3 py-1.5 rounded-lg border border-neonPurple/20 hover:border-neonPurple/50 transition-all flex items-center gap-1.5">
+                                    <i class="fa-solid fa-copy"></i> Copy
+                                </button>
+                                <h4 class="font-display font-black text-white text-sm">
+                                    <i class="fa-solid fa-comment-dots text-neonPurple ml-2"></i>
+                                    Prompt (English)
+                                </h4>
+                            </div>
+                            <div id="promptEn"
+                                 class="bg-slate-950/80 border border-neonPurple/15 rounded-2xl p-5 text-sm text-slate-300 leading-relaxed text-left min-h-[180px]"
+                                 style="font-family:monospace; direction:ltr; white-space:pre-wrap;"></div>
+                        </div>
+                    </div>
+
+                    <!-- IMAGE OUTPUT -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <button onclick="regenerateImage()" class="text-xs text-neonGold hover:text-white glass px-3 py-1.5 rounded-lg border border-yellow-500/20 hover:border-yellow-500/50 transition-all flex items-center gap-1.5 badge-ar">
+                                <i class="fa-solid fa-rotate"></i> صورة جديدة
+                            </button>
+                            <h4 class="font-display font-black text-white text-sm">
+                                <i class="fa-solid fa-image text-neonGold ml-2"></i>
+                                الصورة المولَّدة (Pollinations AI - مجاني)
+                            </h4>
+                        </div>
+                        <div id="imageContainer" class="relative rounded-2xl overflow-hidden border border-white/10 bg-slate-950/50 min-h-[300px] flex items-center justify-center">
+                            <div id="imgLoading" class="text-center space-y-3 py-10">
+                                <div class="w-12 h-12 mx-auto rounded-full border-2 border-neonBlue/30 border-t-neonBlue animate-spin"></div>
+                                <p class="text-slate-400 text-xs badge-ar">جاري توليد الصورة...</p>
+                            </div>
+                            <img id="generatedImage"
+                                 class="hidden w-full h-auto rounded-2xl"
+                                 alt="صورة مولَّدة بالذكاء الاصطناعي"
+                                 onload="imageLoaded()"
+                                 onerror="imageError()">
+                            <!-- Download button overlay -->
+                            <a id="downloadBtn"
+                               class="hidden absolute bottom-4 left-4 bg-darkBg/80 backdrop-blur-sm text-neonBlue text-xs font-bold px-4 py-2 rounded-xl border border-neonBlue/30 hover:border-neonBlue hover:bg-neonBlue hover:text-darkBg transition-all flex items-center gap-2 badge-ar">
+                                <i class="fa-solid fa-download"></i> تحميل الصورة
+                            </a>
+                        </div>
+                        <p class="text-[10px] text-slate-500 text-right badge-ar">
+                            <i class="fa-solid fa-circle-info ml-1"></i>
+                            الصور مولَّدة بـ Pollinations.ai مجاناً بدون مفتاح API
+                        </p>
+                    </div>
+
+                    <!-- SCENE SENTENCES -->
+                    <div class="space-y-3">
+                        <h4 class="font-display font-black text-white text-sm text-right">
+                            <i class="fa-solid fa-list-ul text-neonBlue ml-2"></i>
+                            جمل المشاهد المقترحة للتعليم
+                        </h4>
+                        <div id="sceneSentences" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <!-- COPY ALL BUTTON -->
+                    <div class="flex justify-center pt-2">
+                        <button onclick="copyAll()"
+                                class="border border-neonBlue/30 hover:border-neonBlue bg-neonBlue/5 hover:bg-neonBlue/10 text-neonBlue font-bold px-8 py-3 rounded-xl transition-all flex items-center gap-2 badge-ar">
+                            <i class="fa-solid fa-copy"></i> نسخ كل المحتوى
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Generator JavaScript -->
+    <script>
+    // ─── State ────────────────────────────────────────
+    let currentImagePrompt = '';
+    let generatedContent = { ar: '', en: '', sentences: [] };
+
+    // ─── Main Generate ────────────────────────────────
+    async function generateAll() {
+        const topic   = document.getElementById('aiTopic').value.trim();
+        const grade   = document.getElementById('aiGrade').value;
+        const subject = document.getElementById('aiSubject').value;
+        const tone    = document.getElementById('aiTone').value;
+        const lang    = document.getElementById('aiLang').value;
+
+        if (!topic) {
+            alert('يرجى كتابة موضوع الدرس أولاً');
+            return;
+        }
+
+        showLoading(true);
+        hideResults();
+
+        try {
+            await generatePrompts(grade, subject, topic, tone, lang);
+            generateImage(subject, topic);
+            showResults();
+        } catch (err) {
+            showLoading(false);
+            alert('حدث خطأ في التوليد، يرجى المحاولة مجدداً\n' + err.message);
+        }
+    }
+
+    // ─── OpenRouter Key Management ────────────────────
+    window.addEventListener('DOMContentLoaded', () => {
+        const k = localStorage.getItem('bibo_or_key');
+        if (k) document.getElementById('orKey').value = k;
+        updateHistoryCount();
+    });
+
+    function saveORKey() {
+        const k = document.getElementById('orKey').value.trim();
+        if (!k.startsWith('sk-or')) { alert('يرجى إدخال مفتاح OpenRouter صحيح يبدأ بـ sk-or-v1-'); return; }
+        localStorage.setItem('bibo_or_key', k);
+        const s = document.getElementById('orStatus');
+        s.classList.remove('hidden');
+        setTimeout(() => s.classList.add('hidden'), 3000);
+    }
+
+    function toggleORKey() {
+        const inp = document.getElementById('orKey');
+        const ico = document.getElementById('orEye');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        ico.className = inp.type === 'password' ? 'fa-solid fa-eye text-sm' : 'fa-solid fa-eye-slash text-sm';
+    }
+
+    // ─── مساعد مشترك: اتصال OpenRouter مع fallback ───
+    async function callOpenRouter(apiKey, prompt) {
+        const MODELS = [
+            'openrouter/free',
+            'meta-llama/llama-3.3-70b-instruct:free',
+            'deepseek/deepseek-chat-v3-0324:free',
+            'google/gemma-3-27b-it:free',
+            'mistralai/mistral-small-3.1-24b-instruct:free',
+            'nvidia/llama-3.1-nemotron-nano-8b-v1:free',
+            'deepseek/deepseek-r1:free'
+        ];
+        let lastError = '';
+        for (const model of MODELS) {
+            setLoadingMsg(`جاري التوليد... ✍️`);
+            try {
+                const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + apiKey,
+                        'HTTP-Referer': 'https://mosfa-cod.github.io',
+                        'X-Title': 'BIBO_GEN_STUDIO'
+                    },
+                    body: JSON.stringify({ model, messages:[{role:'user',content:prompt}], temperature:0.8, max_tokens:1500 })
+                });
+                if (!res.ok) { const e = await res.json().catch(()=>({})); lastError = e.error?.message||'كود:'+res.status; continue; }
+                const data = await res.json();
+                const text = data.choices?.[0]?.message?.content || '';
+                const match = text.replace(/```json/g,'').replace(/```/g,'').trim().match(/\{[\s\S]*\}/);
+                if (!match) { lastError = 'رد غير صحيح من '+model; continue; }
+                return JSON.parse(match[0]); // ✅ نجح
+            } catch(e) { lastError = e.message; }
+        }
+        throw new Error('فشلت كل الموديلات\nآخر خطأ: ' + lastError);
+    }
+
+    // ─── OpenRouter API مع fallback لعدة موديلات ──────
+    async function generatePrompts(grade, subject, topic, tone, lang) {
+        const apiKey = localStorage.getItem('bibo_or_key') || document.getElementById('orKey').value.trim();
+        if (!apiKey) throw new Error('يرجى إدخال مفتاح OpenRouter أولاً\nاحصل عليه مجاناً من openrouter.ai/keys');
+
+        const prompt = `You are an expert at creating AI prompts for educational 3D Pixar-style animations for children.
+Grade: ${grade}, Subject: ${subject}, Topic: ${topic}, Style: ${tone}, Language: ${lang}
+Reply ONLY with valid JSON, no extra text, no backticks:
+{"promptAr":"برومبت عربي احترافي 150 كلمة مع روبوت بيبو المعلم بأسلوب Pixar","promptEn":"Professional English prompt 100 words Pixar 3D robot teacher Bibo educational","imageDesc":"Pixar 3D cute robot teacher Bibo, ${subject}, ${topic}, colorful classroom, cinematic lighting, child-friendly","sentences":["جملة تعليمية قصيرة 1","جملة 2","جملة 3","جملة 4","جملة 5","جملة 6"]}`;
+
+        const parsed = await callOpenRouter(apiKey, prompt);
+        generatedContent.ar        = parsed.promptAr  || '';
+        generatedContent.en        = parsed.promptEn  || '';
+        generatedContent.sentences = parsed.sentences || [];
+        currentImagePrompt         = parsed.imageDesc || `${subject} educational Pixar 3D robot teacher ${topic} colorful`;
+        document.getElementById('promptAr').textContent = generatedContent.ar;
+        document.getElementById('promptEn').textContent = generatedContent.en;
+        renderSentences(generatedContent.sentences);
+    }
+
+    // ─── توليد الصورة مع fallback لعدة APIs ──────────
+    function generateImage(subject, topic) {
+        setLoadingMsg('جاري رسم الصورة... 🎨');
+
+        const imgEl  = document.getElementById('generatedImage');
+        const loadEl = document.getElementById('imgLoading');
+        const dlBtn  = document.getElementById('downloadBtn');
+
+        imgEl.classList.add('hidden');
+        dlBtn.classList.add('hidden');
+        loadEl.classList.remove('hidden');
+        loadEl.innerHTML = `<div class="text-center space-y-2 py-8">
+            <div class="w-10 h-10 mx-auto rounded-full border-2 border-neonBlue/30 border-t-neonBlue animate-spin"></div>
+            <p class="text-slate-400 text-xs badge-ar" id="imgLoadMsg">جاري توليد الصورة...</p>
+        </div>`;
+
+        const cleanTopic   = (topic   ||'educational').replace(/[^\w\s]/g,'').trim().substring(0,40);
+        const cleanSubject = (subject ||'science'    ).replace(/[^\w\s]/g,'').trim().substring(0,20);
+        const prompt = `Pixar 3D cute robot teacher Bibo ${cleanSubject} ${cleanTopic} colorful classroom cinematic lighting child friendly vibrant`;
+        const seed   = Math.floor(Math.random() * 99999);
+
+        // قائمة APIs للصور — يجرب واحدة واحدة
+        const IMAGE_APIS = [
+            `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=800&height=500&seed=${seed}&nologo=true&model=flux`,
+            `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=800&height=500&seed=${seed+1}&nologo=true&model=turbo`,
+            `https://pollinations.ai/p/${encodeURIComponent(prompt)}?width=800&height=500&seed=${seed+2}&nologo=true`,
+        ];
+
+        let apiIndex = 0;
+
+        function tryNextAPI() {
+            if (apiIndex >= IMAGE_APIS.length) {
+                imageError(); return;
+            }
+            const url = IMAGE_APIS[apiIndex];
+            const msgEl = document.getElementById('imgLoadMsg');
+            if (msgEl) msgEl.textContent = `جاري التوليد... محاولة ${apiIndex + 1}`;
+            apiIndex++;
+
+            const testImg = new Image();
+            const timeout = setTimeout(() => { testImg.src = ''; tryNextAPI(); }, 25000);
+
+            testImg.onload = () => {
+                clearTimeout(timeout);
+                imgEl.src     = url;
+                dlBtn.href    = url;
+                dlBtn.download = 'bibo-gen.jpg';
+                imgEl.classList.remove('hidden');
+                loadEl.classList.add('hidden');
+                dlBtn.classList.remove('hidden');
+            };
+            testImg.onerror = () => { clearTimeout(timeout); tryNextAPI(); };
+            testImg.src = url;
+        }
+
+        tryNextAPI();
+    }
+
+    function imageLoaded() {
+        document.getElementById('generatedImage').classList.remove('hidden');
+        document.getElementById('imgLoading').classList.add('hidden');
+        document.getElementById('downloadBtn').classList.remove('hidden');
+    }
+
+    function imageError() {
+        document.getElementById('imgLoading').innerHTML =
+            `<div class="p-6 text-center">
+                <p class="text-red-400 text-sm badge-ar mb-3">⚠️ تعذّر تحميل الصورة</p>
+                <button onclick="regenerateImage()" class="text-xs t-c1 glass px-4 py-2 rounded-lg border t-border-c1-30 badge-ar">
+                    <i class="fa-solid fa-rotate ml-1"></i> حاول مجدداً
+                </button>
+            </div>`;
+    }
+
+    function regenerateImage() {
+        const subject = document.getElementById('aiSubject').value;
+        const topic   = document.getElementById('aiTopic').value;
+        generateImage(subject, topic);
+    }
+
+    // ─── Sentences ────────────────────────────────────
+    function renderSentences(sentences) {
+        const container = document.getElementById('sceneSentences');
+        container.innerHTML = sentences.map((s, i) =>
+            `<div class="glass rounded-xl p-4 border border-white/5 hover:border-white/15 transition-all text-right">
+                <div class="flex items-start gap-3 justify-end">
+                    <p class="text-sm text-slate-300 leading-relaxed" style="font-family:'Cairo',sans-serif;">${s}</p>
+                    <span class="text-lg font-black t-c1 flex-shrink-0 w-7 h-7 t-bg-c1-10 rounded-lg flex items-center justify-center text-sm"
+                          style="font-family:'Cairo',sans-serif;">${toArabicNum(i+1)}</span>
+                </div>
+                <button onclick="copyText('${s.replace(/'/g,"\\'")}')"
+                        class="mt-2 text-[10px] text-slate-500 hover:t-c1 flex items-center gap-1 mr-auto badge-ar transition-colors">
+                    <i class="fa-solid fa-copy"></i> نسخ
+                </button>
+            </div>`
+        ).join('');
+    }
+
+    function toArabicNum(n) {
+        return n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    // ─── Copy Helpers ─────────────────────────────────
+    function copyPrompt(id) {
+        const text = document.getElementById(id).textContent;
+        navigator.clipboard.writeText(text).then(() => showToast('تم النسخ! ✅'));
+    }
+
+    function copyAll() {
+        const all = `=== البرومبت بالعربي ===\n${generatedContent.ar}\n\n=== English Prompt ===\n${generatedContent.en}\n\n=== الجمل التعليمية ===\n${generatedContent.sentences.join('\n')}`;
+        navigator.clipboard.writeText(all).then(() => showToast('تم نسخ كل المحتوى! ✅'));
+    }
+
+    function showToast(msg) {
+        const t = document.createElement('div');
+        t.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-lg z-[100] badge-ar';
+        t.style.cssText = 'transform:translateX(-50%); animation: fadeInUp 0.3s ease';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => { t.style.opacity='0'; setTimeout(()=>t.remove(),300); }, 2200);
+    }
+
+    // ─── UI Helpers ───────────────────────────────────
+    function showLoading(show) {
+        document.getElementById('loadingState').classList.toggle('hidden', !show);
+        const btn = document.getElementById('generateBtn');
+        btn.disabled      = show;
+        btn.style.opacity = show ? '0.5' : '1';
+        btn.style.cursor  = show ? 'not-allowed' : 'pointer';
+    }
+
+    function hideResults() {
+        document.getElementById('resultsArea').classList.add('hidden');
+    }
+
+    function showResults() {
+        showLoading(false);
+        document.getElementById('resultsArea').classList.remove('hidden');
+        document.getElementById('resultsArea').scrollIntoView({ behavior:'smooth', block:'start' });
+        saveToHistory();
+    }
+
+    function setLoadingMsg(msg) {
+        document.getElementById('loadingMsg').textContent = msg;
+    }
+
+    // ══════════════════════════════════════════
+    //  نظام الحفظ - localStorage فقط، خفيف جداً
+    // ══════════════════════════════════════════
+    const HISTORY_KEY  = 'bibo_history';
+    const MAX_ITEMS    = 20; // أقصى عدد للأعمال المحفوظة
+    const MAX_IMG_SIZE = 200; // حروف للـ URL (مش base64)
+
+    function saveToHistory() {
+        try {
+            const grade   = document.getElementById('aiGrade').value;
+            const subject = document.getElementById('aiSubject').value;
+            const topic   = document.getElementById('aiTopic').value.trim();
+            const imgEl   = document.getElementById('generatedImage');
+            const imgUrl  = imgEl.src || '';
+
+            if (!generatedContent.ar && !generatedContent.en) return;
+
+            const item = {
+                id:        Date.now(),
+                date:      new Date().toLocaleDateString('ar-EG', { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }),
+                grade, subject, topic,
+                promptAr:  generatedContent.ar,
+                promptEn:  generatedContent.en,
+                sentences: generatedContent.sentences,
+                imageUrl:  imgUrl.substring(0, 500) // نحفظ URL مش الصورة نفسها
+            };
+
+            let history = getHistory();
+            history.unshift(item); // أحدث أعلى
+            if (history.length > MAX_ITEMS) history = history.slice(0, MAX_ITEMS);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+
+            updateHistoryCount();
+            showToast('✅ تم حفظ العمل في السجل!');
+        } catch(e) {
+            // فشل الحفظ بصمت - مش مشكلة
+            console.warn('History save failed:', e);
+        }
+    }
+
+    function getHistory() {
+        try {
+            return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        } catch { return []; }
+    }
+
+    function updateHistoryCount() {
+        const count = getHistory().length;
+        const el = document.getElementById('historyCount');
+        if (el) el.textContent = toArabicNum(count) + ' عمل';
+    }
+
+    // ── فتح/إغلاق السجل (Lazy render) ──
+    let historyOpen = false;
+    function toggleHistory() {
+        historyOpen = !historyOpen;
+        const panel   = document.getElementById('historyPanel');
+        const chevron = document.getElementById('historyChevron');
+        if (historyOpen) {
+            panel.classList.remove('hidden');
+            chevron.style.transform = 'rotate(180deg)';
+            renderHistory(); // يُرسم فقط لما يُفتح
+        } else {
+            panel.classList.add('hidden');
+            document.getElementById('historyEmpty').classList.add('hidden');
+            chevron.style.transform = 'rotate(0deg)';
+        }
+    }
+
+    function renderHistory() {
+        const history = getHistory();
+        const panel   = document.getElementById('historyPanel');
+        const empty   = document.getElementById('historyEmpty');
+
+        if (history.length === 0) {
+            panel.innerHTML = '';
+            empty.classList.remove('hidden');
+            return;
+        }
+        empty.classList.add('hidden');
+
+        panel.innerHTML = history.map(item => `
+            <div class="glass rounded-2xl border border-white/5 hover:border-white/15 transition-all overflow-hidden" id="hitem-${item.id}">
+                <!-- Card Header -->
+                <div class="flex items-center justify-between px-5 py-4 cursor-pointer" onclick="toggleHistoryItem(${item.id})">
+                    <div class="flex items-center gap-2">
+                        <button onclick="deleteHistoryItem(event,${item.id})"
+                                class="w-7 h-7 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 flex items-center justify-center transition-all text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                        <span class="text-[10px] text-slate-500 badge-ar">${item.date}</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-right">
+                        <div>
+                            <p class="text-sm font-black text-white" style="font-family:'Cairo',sans-serif;">${item.subject} — ${item.grade}</p>
+                            <p class="text-xs text-slate-400 line-clamp-1">${item.topic || 'بدون موضوع'}</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg t-bg-c1-10 t-c1 flex items-center justify-center text-sm flex-shrink-0">
+                            <i class="fa-solid fa-scroll"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body (hidden by default) -->
+                <div id="hbody-${item.id}" class="hidden border-t border-white/5">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-white/5">
+
+                        <!-- Prompts Column -->
+                        <div class="p-5 space-y-4">
+                            <!-- AR Prompt -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <button onclick="copyText(\`${escapeBacktick(item.promptAr)}\`)"
+                                            class="text-[10px] t-c1 glass px-2 py-1 rounded-lg border t-border-c1-30 flex items-center gap-1 badge-ar">
+                                        <i class="fa-solid fa-copy"></i> نسخ
+                                    </button>
+                                    <span class="text-[10px] text-slate-400 font-bold badge-ar">البرومبت العربي</span>
+                                </div>
+                                <div class="bg-slate-950/60 rounded-xl p-3 text-xs text-slate-300 leading-relaxed text-right max-h-32 overflow-y-auto"
+                                     style="font-family:'Cairo',sans-serif; direction:rtl;">${item.promptAr}</div>
+                            </div>
+                            <!-- EN Prompt -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <button onclick="copyText(\`${escapeBacktick(item.promptEn)}\`)"
+                                            class="text-[10px] text-neonPurple glass px-2 py-1 rounded-lg border border-purple-500/30 flex items-center gap-1">
+                                        <i class="fa-solid fa-copy"></i> Copy
+                                    </button>
+                                    <span class="text-[10px] text-slate-400 font-bold">English Prompt</span>
+                                </div>
+                                <div class="bg-slate-950/60 rounded-xl p-3 text-xs text-slate-300 leading-relaxed text-left max-h-32 overflow-y-auto"
+                                     style="font-family:monospace; direction:ltr;">${item.promptEn}</div>
+                            </div>
+                        </div>
+
+                        <!-- Image + Sentences Column -->
+                        <div class="p-5 space-y-4">
+                            ${item.imageUrl ? `
+                            <div class="rounded-xl overflow-hidden border border-white/10">
+                                <img src="${item.imageUrl}" alt="صورة محفوظة"
+                                     class="w-full h-40 object-cover"
+                                     loading="lazy"
+                                     onerror="this.parentElement.innerHTML='<div class=\'p-4 text-center text-slate-500 text-xs badge-ar\'>⚠️ انتهت صلاحية الصورة</div>'">
+                            </div>` : ''}
+                            ${item.sentences && item.sentences.length ? `
+                            <div>
+                                <p class="text-[10px] text-slate-400 font-bold text-right mb-2 badge-ar">الجمل التعليمية:</p>
+                                <div class="space-y-1.5">
+                                    ${item.sentences.slice(0,3).map((s,i) => `
+                                    <div class="flex items-start gap-2 justify-end">
+                                        <p class="text-xs text-slate-300 text-right leading-relaxed" style="font-family:'Cairo',sans-serif;">${s}</p>
+                                        <span class="text-xs font-black t-c1 flex-shrink-0">${toArabicNum(i+1)}</span>
+                                    </div>`).join('')}
+                                    ${item.sentences.length > 3 ? `<p class="text-[10px] text-slate-500 text-right badge-ar">+${toArabicNum(item.sentences.length-3)} جمل أخرى...</p>` : ''}
+                                </div>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function escapeBacktick(str) {
+        return (str || '').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+    }
+
+    function toggleHistoryItem(id) {
+        const body = document.getElementById('hbody-' + id);
+        if (body) body.classList.toggle('hidden');
+    }
+
+    function deleteHistoryItem(e, id) {
+        e.stopPropagation();
+        let history = getHistory().filter(i => i.id !== id);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+        const el = document.getElementById('hitem-' + id);
+        if (el) { el.style.opacity='0'; el.style.transform='translateX(20px)'; setTimeout(()=>el.remove(), 300); }
+        updateHistoryCount();
+        if (history.length === 0) document.getElementById('historyEmpty').classList.remove('hidden');
+    }
+
+    function clearAllHistory(e) {
+        e.stopPropagation();
+        if (!confirm('هل تريد مسح كل الأعمال المحفوظة؟')) return;
+        localStorage.removeItem(HISTORY_KEY);
+        updateHistoryCount();
+        if (historyOpen) renderHistory();
+        showToast('🗑️ تم مسح كل الأعمال');
+    }
+
+    function copyText(text) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم النسخ! ✅'));
+    }
+
+    // تحديث العداد عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => { updateHistoryCount(); });
+    </script>
+
+    <!-- ═══════════════════════════════════ سجل الأعمال ═══════════════════════════════════ -->
+    <section id="history-section" class="py-16 px-6 relative bg-darkBg z-10 border-t border-white/5">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Toggle Header -->
+            <div class="flex items-center justify-between cursor-pointer group" onclick="toggleHistory()">
+                <div class="flex items-center gap-3">
+                    <span id="historyCount" class="text-xs font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full badge-ar">٠ عمل</span>
+                    <button onclick="clearAllHistory(event)"
+                            class="text-xs text-red-400/60 hover:text-red-400 glass px-3 py-1 rounded-lg border border-white/5 hover:border-red-400/30 transition-all badge-ar">
+                        <i class="fa-solid fa-trash ml-1 text-[10px]"></i> مسح الكل
+                    </button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <h2 class="font-display text-xl font-black text-white group-hover:t-c1 transition-colors">
+                        <i class="fa-solid fa-clock-rotate-left ml-2 t-c1"></i>
+                        سجل أعمالك المحفوظة
+                    </h2>
+                    <div class="w-9 h-9 glass rounded-full flex items-center justify-center border border-white/10 group-hover:border-white/30 transition-all">
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300" id="historyChevron"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Panel (hidden by default - lazy loaded) -->
+            <div id="historyPanel" class="hidden mt-8 space-y-4" ></div>
+
+            <!-- Empty state -->
+            <div id="historyEmpty" class="hidden mt-8 text-center py-12 glass rounded-2xl border border-white/5">
+                <div class="text-5xl mb-4">📭</div>
+                <p class="text-slate-400 text-sm badge-ar">لا يوجد أعمال محفوظة بعد</p>
+                <p class="text-slate-500 text-xs mt-1 badge-ar">ولّد برومبتاً من القسم أعلاه وسيُحفظ هنا تلقائياً</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+    <footer class="bg-darkBg border-t border-white/5 py-16 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top row -->
+            <div class="flex flex-col md:flex-row items-start justify-between gap-10 pb-10 border-b border-white/5">
+                <div class="flex flex-col items-start md:items-end">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-neonBlue/10 text-neonBlue text-[9px] font-bold px-2 py-0.5 rounded-full border border-neonBlue/20 badge-ar">v1.2</span>
+                        <span class="text-xl font-display font-black text-transparent bg-clip-text bg-gradient-to-l from-neonBlue to-neonPurple">بيبو_جن_ستوديو</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 text-right max-w-xs leading-relaxed">
+                        بقلم مصطفى عبد العال دحروج. قصص روبوتية ثلاثية الأبعاد بأسلوب بيكسار للأطفال بتقنية الذكاء الاصطناعي.
+                    </p>
+                    <div class="flex gap-3 mt-4">
+                        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center text-slate-400 hover:text-neonBlue border border-white/5 hover:border-neonBlue/30 transition-all">
+                            <i class="fa-brands fa-tiktok text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center text-slate-400 hover:text-red-400 border border-white/5 hover:border-red-400/30 transition-all">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center text-slate-400 hover:text-neonBlue border border-white/5 hover:border-neonBlue/30 transition-all">
+                            <i class="fa-brands fa-facebook text-sm"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 glass rounded-full flex items-center justify-center text-slate-400 hover:text-neonPurple border border-white/5 hover:border-neonPurple/30 transition-all">
+                            <i class="fa-brands fa-linkedin text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-x-16 gap-y-3 text-sm text-slate-400 text-right">
+                    <a href="#features" class="hover:text-neonBlue transition-colors">المميزات</a>
+                    <a href="#portfolio" class="hover:text-neonBlue transition-colors">المعرض</a>
+                    <a href="#process" class="hover:text-neonBlue transition-colors">كيف يعمل</a>
+                    <a href="#vision" class="hover:text-neonBlue transition-colors">رؤيتنا</a>
+                    <a href="#prompt-wizard" class="hover:text-neonPurple transition-colors">ابدأ الآن</a>
+                    <a href="#" class="hover:text-neonBlue transition-colors">تواصل معنا</a>
+                </div>
+            </div>
+
+            <!-- Bottom row -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 text-xs text-slate-500">
+                <p>© ٢٠٢٤ بيبو_جن_ستوديو. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-emerald-400 font-bold badge-ar">الأنظمة تعمل بشكل طبيعي</span>
+                </div>
+                <p>صُمّم بـ ❤️ لأطفال العالم العربي</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})"
+            class="fixed bottom-6 left-6 z-50 w-11 h-11 glass rounded-full border border-neonBlue/20 text-neonBlue hover:bg-neonBlue hover:text-darkBg transition-all flex items-center justify-center shadow-lg hover:shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+    <!-- Theme Switcher JS -->
+    <script>
+    const THEMES = ['default','gold','emerald','rose','fire','silver'];
+
+    function setTheme(theme, dotEl) {
+        // Apply to root
+        if (theme === 'default') {
+            document.documentElement.removeAttribute('data-theme');
+        } else {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+        // Update active dot
+        document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+        if (dotEl) dotEl.classList.add('active');
+        // Save
+        localStorage.setItem('bibo_theme', theme);
+    }
+
+    // Restore saved theme on load
+    window.addEventListener('DOMContentLoaded', () => {
+        const saved = localStorage.getItem('bibo_theme');
+        if (saved && THEMES.includes(saved)) {
+            const dot = document.querySelector(`.theme-dot[data-theme="${saved}"]`);
+            setTheme(saved, dot);
+        }
+    });
+    </script>
+
+</body>
+</html>
